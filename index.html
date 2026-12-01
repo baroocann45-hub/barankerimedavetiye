@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baran &amp; Kerime | Düğün Davetiyesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream-bg: #f6f0e4;
+      --cream-card: #fbf7ef;
+      --cream-soft: #f2e8d7;
+      --burgundy-deep: #3a0716;
+      --burgundy-mid: #5b0e25;
+      --burgundy-rich: #741431;
+      --gold-light: #f6df9b;
+      --gold-mid: #d4af37;
+      --gold-dark: #9c7319;
+      --ink-burgundy: #480a1d;
+      --ink-dark: #2c141b;
+      --ink-muted: #6f4c55;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Dancing Script', cursive;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(212, 175, 55, 0.14) 0%, transparent 48%),
+        linear-gradient(180deg, #f8f3e9 0%, #f1e7d5 52%, #eadec8 100%);
+      color: var(--ink-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-ui,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Açılış Bordo & Altın Kapı Ekranı */
+    #gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 42%, #5c0e25 0%, #2d0511 70%, #170208 100%);
+      perspective: 1800px;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+
+    #gate-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-doors {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .gate-panel {
+      width: 50%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(246, 223, 155, 0.1) 0%, transparent 60%),
+        linear-gradient(160deg, #630f28 0%, #3d0818 58%, #22030c 100%);
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gate-panel.left {
+      transform-origin: left center;
+      border-right: 1px solid rgba(246, 223, 155, 0.35);
+    }
+
+    .gate-panel.right {
+      transform-origin: right center;
+      border-left: 1px solid rgba(246, 223, 155, 0.35);
+    }
+
+    .gate-doors.open .gate-panel.left { transform: rotateY(-112deg); }
+    .gate-doors.open .gate-panel.right { transform: rotateY(112deg); }
+
+    .gate-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 420px;
+    }
+
+    .gate-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .gate-names {
+      font-family: 'Great Vibes', 'Dancing Script', cursive;
+      font-size: clamp(3.1rem, 10vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #fff2c6 0%, #e4be4b 50%, #f9e6ad 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 24px;
+    }
+
+    .gate-seal-btn {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 243, 200, 0.85);
+      background: radial-gradient(circle at 32% 28%, #fff1be 0%, #ddb642 46%, #9c7115 88%, #684807 100%);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.65),
+        inset 0 2px 6px rgba(255, 255, 255, 0.7),
+        inset 0 -3px 7px rgba(66, 42, 3, 0.75);
+      color: #2c1702;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.28s ease, opacity 0.4s ease;
+    }
+
+    .gate-seal-btn:hover { transform: scale(1.06); }
+    .gate-seal-btn.broken { transform: scale(1.3); opacity: 0; pointer-events: none; }
+
+    .gate-seal-mono {
+      font-family: 'Great Vibes', 'Dancing Script', cursive;
+      font-size: 2.15rem;
+      line-height: 0.95;
+    }
+
+    .gate-seal-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .gate-hint {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      color: var(--cream-soft);
+      margin-top: 18px;
+    }
+
+    /* Ana Davetiye Sayfası */
+    #invitation-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 24px 14px 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cream-panel {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 55%),
+        linear-gradient(180deg, var(--cream-card) 0%, #f8f0e2 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.68);
+      border-radius: 22px;
+      padding: clamp(28px, 6vw, 44px) clamp(18px, 4.5vw, 36px);
+      box-shadow:
+        0 18px 42px rgba(58, 7, 22, 0.12),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+      position: relative;
+      text-align: center;
+    }
+
+    .cream-panel::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(116, 20, 49, 0.16);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px auto 18px;
+      max-width: 260px;
+      color: var(--gold-dark);
+      font-size: 0.85rem;
+    }
+
+    .gold-divider::before,
+    .gold-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(180, 140, 42, 0.65), transparent);
+    }
+
+    .top-script-tag {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.35rem, 3.6vw, 1.65rem);
+      color: var(--ink-burgundy);
+      margin-bottom: 6px;
+    }
+
+    .hero-script-title {
+      font-family: 'Great Vibes', 'Alex Brush', 'Dancing Script', cursive;
+      font-size: clamp(3.4rem, 11.5vw, 5.1rem);
+      font-weight: 400;
+      line-height: 1.12;
+      background: linear-gradient(135deg, #6e122e 0%, #3b0716 48%, #9c7218 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding: 4px 0;
+    }
+
+    .hero-script-quote {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.45rem, 4vw, 1.85rem);
+      line-height: 1.45;
+      color: var(--ink-muted);
+      max-width: 480px;
+      margin: 6px auto 0;
+    }
+
+    .families-strip {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+      max-width: 440px;
+      margin: 18px auto 4px;
+    }
+
+    .family-line {
+      width: 1px;
+      height: 48px;
+      background: rgba(180, 140, 42, 0.5);
+    }
+
+    .family-role-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.25rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .family-title-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.8rem, 4.8vw, 2.2rem);
+      font-weight: 700;
+      color: var(--ink-burgundy);
+    }
+
+    /* Bordo Geri Sayım Kartı */
+    .burgundy-countdown-card {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(246, 223, 155, 0.14) 0%, transparent 55%),
+        linear-gradient(160deg, #69112c 0%, #45091b 58%, #28040f 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.72);
+      border-radius: 22px;
+      padding: 26px 16px;
+      text-align: center;
+      color: var(--cream-card);
+      box-shadow: 0 20px 44px rgba(25, 3, 10, 0.45);
+    }
+
+    .countdown-script-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.65rem, 4.5vw, 2.1rem);
+      color: var(--gold-light);
+      margin-bottom: 16px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .countdown-box {
+      background: rgba(27, 4, 11, 0.65);
+      border: 1px solid rgba(246, 223, 155, 0.38);
+      border-radius: 14px;
+      padding: 14px 4px;
+    }
+
+    .countdown-num {
+      font-family: 'Great Vibes', 'Dancing Script', cursive;
+      font-size: clamp(2.1rem, 6.2vw, 2.85rem);
+      line-height: 1;
+      color: var(--gold-light);
+    }
+
+    .countdown-lbl {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.15rem;
+      color: var(--cream-soft);
+      margin-top: 4px;
+    }
+
+    /* Bilgi & Konum Kartları */
+    .section-script-heading {
+      font-family: 'Great Vibes', 'Alex Brush', 'Dancing Script', cursive;
+      font-size: clamp(2.5rem, 7.5vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink-burgundy);
+      margin-bottom: 6px;
+    }
+
+    .info-script-primary {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.75rem, 5vw, 2.25rem);
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+    }
+
+    .info-script-secondary {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.4rem, 3.8vw, 1.75rem);
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .info-script-note {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.3rem, 3.5vw, 1.6rem);
+      line-height: 1.45;
+      color: var(--ink-muted);
+      max-width: 450px;
+      margin: 0 auto 20px;
+    }
+
+    .map-frame {
+      width: min(340px, 84vw);
+      height: 225px;
+      margin: 12px auto 18px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(212, 175, 55, 0.72);
+      overflow: hidden;
+      box-shadow: 0 12px 26px rgba(58, 7, 22, 0.16);
+      background: #efe5d5;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .action-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .btn-burgundy-gold {
+      appearance: none;
+      border: 1px solid rgba(246, 223, 155, 0.55);
+      border-radius: 12px;
+      padding: 13px 20px;
+      background: linear-gradient(145deg, #771533 0%, #4d0c20 100%);
+      color: var(--cream-card);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(77, 12, 32, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-burgundy-gold:hover { transform: translateY(-1px); }
+
+    .btn-cream-gold {
+      appearance: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      background: #f5ecdc;
+      border: 1px solid rgba(180, 140, 42, 0.5);
+      color: var(--ink-burgundy);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-cream-gold:hover { background: #ede0c8; }
+
+    /* Galeri ("En Güzel Anlarımız") - Net & Tam Çözünürlük */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 440px;
+      margin: 16px auto 20px;
+    }
+
+    .gallery-grid.single-photo {
+      grid-template-columns: 1fr;
+      max-width: 340px;
+    }
+
+    .gallery-photo-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2.5px solid rgba(212, 175, 55, 0.8);
+      box-shadow: 0 12px 28px rgba(58, 7, 22, 0.18);
+      background: #efe5d5;
+      line-height: 0;
+    }
+
+    .gallery-photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: high-quality;
+      filter: none;
+      transform: translateZ(0);
+    }
+
+    /* Katılım Bildirimi Formu */
+    .form-field-wrap {
+      max-width: 440px;
+      margin: 0 auto 14px;
+      text-align: left;
+    }
+
+    .form-script-label {
+      display: block;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ink-burgundy);
+      margin-bottom: 5px;
+    }
+
+    .form-input-box,
+    .form-select-box,
+    .form-textarea-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(116, 20, 49, 0.26);
+      background: #fffdf9;
+      color: var(--ink-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .form-input-box:focus,
+    .form-select-box:focus,
+    .form-textarea-box:focus {
+      border-color: var(--gold-dark);
+    }
+
+    .form-textarea-box {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .status-choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .status-choice-btn {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(116, 20, 49, 0.26);
+      background: #f7efe2;
+      color: var(--ink-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .status-choice-btn.active {
+      background: linear-gradient(145deg, #771533 0%, #4d0c20 100%);
+      color: var(--cream-card);
+      border-color: #4d0c20;
+      font-weight: 600;
+    }
+
+    .rsvp-feedback {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink-burgundy);
+      margin-top: 10px;
+      min-height: 24px;
+    }
+
+    /* Sabit Bordo & Altın Müzik Çalar */
+    .music-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      width: min(520px, 94vw);
+      background: linear-gradient(155deg, #6b112d 0%, #3d0818 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.72);
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+    }
+
+    .vinyl-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #2a0712 24%, #d4af37 26%, #d4af37 29%, #3a0918 31%, #d4af37 64%, #9c7319 100%);
+      border: 1.5px solid rgba(246, 223, 155, 0.8);
+      flex-shrink: 0;
+    }
+
+    .music-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .music-track-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--cream-card);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.1;
+    }
+
+    .music-status-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      color: var(--gold-light);
+      margin-top: 2px;
+    }
+
+    .music-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 240, 190, 0.85);
+      background: linear-gradient(145deg, #f5d882 0%, #c79a26 100%);
+      color: #2c0914;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Açılış Kapısı -->
+  <div id="gate-overlay" role="dialog" aria-label="Baran ve Kerime Düğün Davetiyesi">
+    <div class="gate-doors" id="gateDoors">
+      <div class="gate-panel left"></div>
+      <div class="gate-panel right"></div>
+    </div>
+    <div class="gate-content">
+      <div class="gate-kicker">DÜĞÜN DAVETİYESİ</div>
+      <div class="gate-names">Baran &amp; Kerime</div>
+      <button type="button" class="gate-seal-btn" id="openSealBtn" aria-label="Mühre dokun ve davetiyeyi aç">
+        <span class="gate-seal-mono">B&amp;K</span>
+        <span class="gate-seal-sub">DOKUN</span>
+      </button>
+      <div class="gate-hint">Mühre dokunarak davetiyeyi açın</div>
+    </div>
+  </div>
+
+  <!-- Ana Davetiye -->
+  <main id="invitation-wrap">
+    <!-- 1. Başlık & Aileler (En üstteki fotoğraf kaldırıldı) -->
+    <section class="cream-panel">
+      <div class="top-script-tag">Ömür Boyu Mutluluğa İlk Adım</div>
+      <h1 class="hero-script-title">Baran &amp; Kerime</h1>
+      <div class="gold-divider">✦</div>
+      <p class="hero-script-quote">
+        Kalplerimiz bir, yolumuz tek... En mutlu günümüzde siz değerli sevdiklerimizi aramızda görmekten onur duyarız.
+      </p>
+
+      <div class="gold-divider">❦</div>
+
+      <div class="families-strip">
+        <div>
+          <div class="family-role-script">Damat Ailesi</div>
+          <div class="family-title-script">Uslu Ailesi</div>
+        </div>
+        <div class="family-line"></div>
+        <div>
+          <div class="family-role-script">Gelin Ailesi</div>
+          <div class="family-title-script">Yaman Ailesi</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Bordo Geri Sayım Kartı -->
+    <section class="burgundy-countdown-card" aria-label="Büyük Güne Kalan Süre">
+      <div class="countdown-script-title">24 Nisan 2027 Cumartesi • Saat 20:00</div>
+      <div class="countdown-grid">
+        <div class="countdown-box">
+          <div class="countdown-num" id="daysVal">00</div>
+          <div class="countdown-lbl">Gün</div>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-num" id="hoursVal">00</div>
+          <div class="countdown-lbl">Saat</div>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-num" id="minutesVal">00</div>
+          <div class="countdown-lbl">Dakika</div>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-num" id="secondsVal">00</div>
+          <div class="countdown-lbl">Saniye</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Tarih & Saat Kartı -->
+    <section class="cream-panel">
+      <h2 class="section-script-heading">Tarih &amp; Saat</h2>
+      <div class="gold-divider">✦</div>
+      <div class="info-script-primary">24 Nisan 2027, Cumartesi</div>
+      <div class="info-script-secondary">Saat: 20:00</div>
+      <p class="info-script-note">
+        Nikâh ve düğün eğlencemizle taçlanacak bu unutulmaz gecede birlikte olmayı diliyoruz.
+      </p>
+      <div class="action-btn-group">
+        <button type="button" class="btn-cream-gold" id="saveCalBtn">＋ Takvime Kaydet</button>
+      </div>
+    </section>
+
+    <!-- 4. Düğün Mekânı Kartı -->
+    <section class="cream-panel">
+      <h2 class="section-script-heading">Düğün Mekânı</h2>
+      <div class="gold-divider">✦</div>
+      <div class="info-script-primary">Aşk-ı Yakut Düğün Salonu</div>
+      <div class="info-script-secondary">Turgutlu / Manisa</div>
+      <div class="map-frame">
+        <iframe
+          title="Aşk-ı Yakut Düğün Salonu Haritası"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=A%C5%9Fk-%C4%B1%20Yakut%20D%C3%BC%C4%9F%C3%BCn%20Salonu%20Turgutlu%20Manisa&t=&z=15&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+      </div>
+      <p class="info-script-note">
+        Salon konumuna kolayca ulaşmak için harita bağlantısını kullanabilirsiniz.
+      </p>
+      <div class="action-btn-group">
+        <a
+          class="btn-burgundy-gold"
+          href="https://www.google.com/maps/search/?api=1&query=A%C5%9Fk-%C4%B1+Yakut+D%C3%BC%C4%9F%C3%BCn+Salonu+Turgutlu+Manisa"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          📍 Haritada Aç
+        </a>
+        <button type="button" class="btn-cream-gold" id="copyPlaceBtn">📋 Adresi Kopyala</button>
+      </div>
+    </section>
+
+    <!-- 5. Galeri ("En Güzel Anlarımız") - Fotoğrafınız sadece burada, net ve kesilmeden -->
+    <section class="cream-panel">
+      <h2 class="section-script-heading">En Güzel Anlarımız</h2>
+      <div class="gold-divider">✦</div>
+      <p class="info-script-note">
+        Birlikte biriktirdiğimiz en özel kareler ve sizinle paylaşacağımız yeni anılar.
+      </p>
+
+      <div class="gallery-grid single-photo" id="momentsGrid">
+        <div class="gallery-photo-card">
+          <img
+            src="https://i.ibb.co/j9thLfXS/MG-8207.jpg"
+            alt="Baran ve Kerime"
+            decoding="sync"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+
+      <input type="file" id="guestPhotoPicker" accept="image/*" multiple hidden />
+      <div class="action-btn-group">
+        <button type="button" class="btn-burgundy-gold" id="guestPhotoTrigger">📷 Fotoğraf Ekle</button>
+      </div>
+      <p class="info-script-note" style="margin-top: 12px; margin-bottom: 0;">
+        Misafirlerimizin yüklediği fotoğraflar burada görünecek.
+      </p>
+    </section>
+
+    <!-- 6. Katılım Bildirimi Formu -->
+    <section class="cream-panel">
+      <h2 class="section-script-heading">Katılımınızı Bildirin</h2>
+      <div class="gold-divider">✦</div>
+      <p class="info-script-note">
+        Bu özel gecemizde bizimle olup olamayacağınızı ve güzel dileklerinizi aşağıdan iletebilirsiniz.
+      </p>
+
+      <form id="rsvpForm">
+        <div class="form-field-wrap">
+          <label class="form-script-label" for="guestFullName">Adınız Soyadınız *</label>
+          <input type="text" id="guestFullName" class="form-input-box" placeholder="Adınız ve Soyadınız" required />
+        </div>
+
+        <div class="form-field-wrap">
+          <label class="form-script-label" for="guestPartySize">Kişi Sayısı</label>
+          <select id="guestPartySize" class="form-select-box">
+            <option value="1 Kişi">1 Kişi</option>
+            <option value="2 Kişi" selected>2 Kişi</option>
+            <option value="3 Kişi">3 Kişi</option>
+            <option value="4 Kişi">4 Kişi</option>
+            <option value="5+ Kişi">5+ Kişi</option>
+          </select>
+        </div>
+
+        <div class="form-field-wrap">
+          <span class="form-script-label">Katılım Durumunuz</span>
+          <div class="status-choice-row">
+            <button type="button" class="status-choice-btn active" id="comingBtn" data-status="Mutlulukla Geliyorum">
+              🥂 Mutlulukla Geliyorum
+            </button>
+            <button type="button" class="status-choice-btn" id="notComingBtn" data-status="Kalbim Sizinle">
+              ♡ Kalbim Sizinle
+            </button>
+          </div>
+        </div>
+
+        <div class="form-field-wrap">
+          <label class="form-script-label" for="guestMessageBox">Güzel Dilekleriniz</label>
+          <textarea id="guestMessageBox" class="form-textarea-box" placeholder="Baran ve Kerime'ye ömür boyu mutluluklar..."></textarea>
+        </div>
+
+        <div class="action-btn-group">
+          <button type="submit" class="btn-burgundy-gold">➤ Katılım Bildirimini Gönder</button>
+        </div>
+        <div class="rsvp-feedback" id="rsvpFeedback"></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Sabit Müzik Çalar (./muzik.mp3) -->
+  <div class="music-bar" role="region" aria-label="Düğün Müziği">
+    <div class="vinyl-badge"></div>
+    <div class="music-meta">
+      <div class="music-track-script">Baran &amp; Kerime • Düğün Müziği</div>
+      <div class="music-status-sub" id="audioStateText">Mühre dokunduğunuzda çalar</div>
+    </div>
+    <button type="button" class="music-toggle-btn" id="audioToggleBtn" aria-label="Oynat veya Duraklat">▶</button>
+    <audio id="weddingTrack" src="./muzik.mp3" loop preload="auto"></audio>
+  </div>
+
+  <script>
+    const track = document.getElementById('weddingTrack');
+    const audioToggleBtn = document.getElementById('audioToggleBtn');
+    const audioStateText = document.getElementById('audioStateText');
+    const openSealBtn = document.getElementById('openSealBtn');
+    const gateDoors = document.getElementById('gateDoors');
+    const gateOverlay = document.getElementById('gate-overlay');
+
+    track.addEventListener('error', () => {
+      audioStateText.textContent = 'muzik.mp3 yüklenemedi';
+    });
+
+    function renderAudioState() {
+      const playing = !track.paused;
+      audioToggleBtn.textContent = playing ? '❚❚' : '▶';
+      audioStateText.textContent = playing ? 'Çalıyor' : 'Duraklatıldı';
+    }
+
+    async function playTrack() {
+      try {
+        await track.play();
+        renderAudioState();
+      } catch (err) {
+        audioStateText.textContent = 'Başlatmak için ▶ basın';
+      }
+    }
+
+    audioToggleBtn.addEventListener('click', async () => {
+      if (track.paused) {
+        await playTrack();
+      } else {
+        track.pause();
+        renderAudioState();
+      }
+    });
+
+    openSealBtn.addEventListener('click', async () => {
+      openSealBtn.classList.add('broken');
+      gateDoors.classList.add('open');
+      await playTrack();
+      setTimeout(() => {
+        gateOverlay.classList.add('opened');
+      }, 850);
+    });
+
+    const targetDate = new Date('2027-04-24T20:00:00').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('daysVal').textContent = String(d).padStart(2, '0');
+      document.getElementById('hoursVal').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutesVal').textContent = String(m).padStart(2, '0');
+      document.getElementById('secondsVal').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    document.getElementById('saveCalBtn').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        'DTSTART:20270424T200000',
+        'DTEND:20270424T235900',
+        'SUMMARY:Baran & Kerime Düğün Daveti',
+        'LOCATION:Aşk-ı Yakut Düğün Salonu, Turgutlu / Manisa',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Baran-Kerime-Dugun-2027.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('copyPlaceBtn').addEventListener('click', async () => {
+      const address = 'Aşk-ı Yakut Düğün Salonu - Turgutlu / Manisa';
+      try {
+        await navigator.clipboard.writeText(address);
+        document.getElementById('copyPlaceBtn').textContent = '✓ Adres Kopyalandı';
+      } catch (e) {
+        document.getElementById('copyPlaceBtn').textContent = address;
+      }
+    });
+
+    const guestPhotoTrigger = document.getElementById('guestPhotoTrigger');
+    const guestPhotoPicker = document.getElementById('guestPhotoPicker');
+    const momentsGrid = document.getElementById('momentsGrid');
+
+    guestPhotoTrigger.addEventListener('click', () => {
+      guestPhotoPicker.click();
+    });
+
+    guestPhotoPicker.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      momentsGrid.classList.remove('single-photo');
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const card = document.createElement('div');
+          card.className = 'gallery-photo-card';
+          const img = document.createElement('img');
+          img.src = ev.target.result;
+          img.alt = 'Misafir Fotoğrafı';
+          card.appendChild(img);
+          momentsGrid.appendChild(card);
+        };
+        reader.readAsDataURL(file);
+      });
+      guestPhotoPicker.value = '';
+    });
+
+    let currentStatus = 'Mutlulukla Geliyorum';
+    const comingBtn = document.getElementById('comingBtn');
+    const notComingBtn = document.getElementById('notComingBtn');
+
+    comingBtn.addEventListener('click', () => {
+      currentStatus = comingBtn.dataset.status;
+      comingBtn.classList.add('active');
+      notComingBtn.classList.remove('active');
+    });
+
+    notComingBtn.addEventListener('click', () => {
+      currentStatus = notComingBtn.dataset.status;
+      notComingBtn.classList.add('active');
+      comingBtn.classList.remove('active');
+    });
+
+    document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('guestFullName').value.trim();
+      const partySize = document.getElementById('guestPartySize').value;
+      if (!fullName) return;
+      document.getElementById('rsvpFeedback').textContent =
+        `${fullName} (${partySize} • ${currentStatus}) için bildiriminiz kaydedildi.`;
+      e.target.reset();
+      comingBtn.classList.add('active');
+      notComingBtn.classList.remove('active');
+      currentStatus = 'Mutlulukla Geliyorum';
+    });
+  </script>
+</body>
+</html>
