@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baran &amp; Kerime | Düğün Davetiyesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream-base: #f4ede2;
+      --cream-sheet: #fbf7f0;
+      --cream-inner: #f5eee2;
+      --champagne: #e3d5be;
+      --gold-rim: #cbb28b;
+      --gold-deep: #a88a5d;
+      --ink-main: #4a3f34;
+      --ink-sub: #746556;
+      --ink-faint: #9b8c7c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 252, 245, 0.9) 0%, transparent 45%),
+        radial-gradient(circle at 82% 88%, rgba(226, 212, 190, 0.65) 0%, transparent 50%),
+        linear-gradient(180deg, #f7f2e9 0%, #efe6d8 50%, #e7dccb 100%);
+      color: var(--ink-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* İnce Dantel Dokusu Arka Plan Katmanı */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.34;
+      background-image:
+        radial-gradient(circle at 12px 12px, rgba(184, 161, 126, 0.22) 1.2px, transparent 1.6px),
+        radial-gradient(circle at 36px 36px, rgba(184, 161, 126, 0.16) 1px, transparent 1.5px);
+      background-size: 48px 48px;
+    }
+
+    /* Sabit Dantel Köşe Süslemeleri */
+    .lace-corner {
+      position: fixed;
+      pointer-events: none;
+      z-index: 4;
+      filter: drop-shadow(0 8px 18px rgba(108, 91, 72, 0.16));
+    }
+
+    .lace-top-left {
+      top: -8px;
+      left: -8px;
+      width: min(310px, 58vw);
+    }
+
+    .lace-bottom-right {
+      bottom: -8px;
+      right: -8px;
+      width: min(310px, 58vw);
+      transform: rotate(180deg);
+    }
+
+    /* Açılış İki Kanatlı Dantel Kapak */
+    #cover-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1900px;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+
+    #cover-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-doors {
+      position: absolute;
+      inset: 0;
+      display: flex;
+    }
+
+    .cover-door {
+      width: 50%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, #fefcf8 0%, #f3ece0 68%, #e7dcc9 100%);
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cover-door::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(182, 159, 123, 0.24) 1px, transparent 1.4px),
+        radial-gradient(rgba(255, 255, 255, 0.8) 1.5px, transparent 2px);
+      background-size: 22px 22px, 34px 34px;
+      background-position: 0 0, 11px 11px;
+      pointer-events: none;
+    }
+
+    .cover-door.left {
+      transform-origin: left center;
+      border-right: 1px solid rgba(176, 149, 107, 0.5);
+      box-shadow: inset -10px 0 22px rgba(122, 101, 76, 0.16);
+    }
+
+    .cover-door.right {
+      transform-origin: right center;
+      border-left: 1px solid rgba(176, 149, 107, 0.5);
+      box-shadow: inset 10px 0 22px rgba(122, 101, 76, 0.16);
+    }
+
+    .cover-doors.open .cover-door.left { transform: rotateY(-116deg); }
+    .cover-doors.open .cover-door.right { transform: rotateY(116deg); }
+
+    .cover-door svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Orta Oval İnci & Dal Kabartmalı Mühür */
+    .cameo-seal {
+      position: relative;
+      z-index: 6;
+      width: 118px;
+      height: 152px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 28%, #ffffff 0%, #f8f2e8 64%, #e5d7c1 100%);
+      border: 3px solid #d5c1a0;
+      box-shadow:
+        0 16px 34px rgba(79, 67, 55, 0.26),
+        inset 0 2px 7px rgba(255, 255, 255, 0.96),
+        inset 0 -4px 9px rgba(168, 138, 93, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s ease, opacity 0.45s ease;
+    }
+
+    .cameo-seal::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(182, 156, 118, 0.65);
+      pointer-events: none;
+    }
+
+    .cameo-seal.fade {
+      transform: scale(1.18);
+      opacity: 0;
+    }
+
+    .open-invite-pill {
+      position: absolute;
+      bottom: clamp(46px, 9vh, 84px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 8;
+      appearance: none;
+      border: 1.5px solid rgba(199, 177, 142, 0.9);
+      background: rgba(253, 250, 245, 0.95);
+      backdrop-filter: blur(8px);
+      color: var(--ink-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      padding: 15px 34px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 12px 28px rgba(79, 67, 55, 0.16);
+      transition: transform 0.25s ease, background 0.25s ease, opacity 0.35s ease;
+    }
+
+    .open-invite-pill:hover {
+      transform: translateX(-50%) translateY(-2px);
+      background: #ffffff;
+    }
+
+    /* Ana Davetiye Akışı */
+    #main-invitation {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 18px 14px 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Kemerli Krem Dantel Çerçeveli Kart */
+    .arched-panel {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.85) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(252, 249, 243, 0.96) 0%, rgba(245, 238, 226, 0.98) 100%);
+      border: 1.5px solid rgba(199, 177, 142, 0.78);
+      border-radius: 220px 220px 28px 28px;
+      padding: clamp(56px, 11vw, 84px) clamp(22px, 5vw, 40px) clamp(40px, 7vw, 56px);
+      box-shadow:
+        0 18px 42px rgba(96, 80, 62, 0.12),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+      position: relative;
+      text-align: center;
+    }
+
+    .arched-panel::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(199, 177, 142, 0.5);
+      border-radius: 212px 212px 22px 22px;
+      pointer-events: none;
+    }
+
+    .pearl-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px auto;
+      max-width: 240px;
+    }
+
+    .pearl-divider::before,
+    .pearl-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold-rim), transparent);
+    }
+
+    .pearl-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #e6d6bc 70%, #b3986f 100%);
+      box-shadow: 0 2px 5px rgba(79, 67, 55, 0.22);
+    }
+
+    .diamond-star {
+      color: var(--gold-deep);
+      font-size: 0.78rem;
+    }
+
+    /* 1. İsimler Kartı */
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 11.2vw, 4.8rem);
+      font-weight: 500;
+      line-height: 1.04;
+      color: var(--ink-main);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.9rem, 6vw, 2.7rem);
+      color: var(--gold-deep);
+      margin: 6px 0;
+    }
+
+    /* 2. Aileler Kartı */
+    .inline-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 7.5vw, 3.1rem);
+      font-weight: 500;
+      color: var(--ink-main);
+      line-height: 1.15;
+    }
+
+    .inline-names span {
+      font-style: italic;
+      color: var(--gold-deep);
+      font-size: 0.8em;
+      padding: 0 6px;
+    }
+
+    .invite-lead-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 3.6vw, 1.48rem);
+      line-height: 1.55;
+      color: var(--ink-sub);
+      max-width: 390px;
+      margin: 8px auto 24px;
+    }
+
+    .families-kicker {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 14px;
+    }
+
+    .families-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .family-sep {
+      width: 1px;
+      height: 44px;
+      background: rgba(199, 177, 142, 0.6);
+    }
+
+    .family-surname {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      margin-bottom: 3px;
+    }
+
+    .family-label {
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    /* 3. Tarih & Saat Madalyon Kartı */
+    .section-kicker {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 16px;
+    }
+
+    .date-medallion {
+      width: min(244px, 68vw);
+      margin: 0 auto 18px;
+      padding: 26px 18px;
+      border-radius: 38px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.95) 0%, rgba(246, 239, 227, 0.9) 55%, rgba(231, 219, 199, 0.95) 100%);
+      border: 2px solid #d5c1a0;
+      box-shadow:
+        0 14px 28px rgba(96, 80, 62, 0.14),
+        inset 0 0 0 4px rgba(255, 255, 255, 0.82);
+      position: relative;
+    }
+
+    .medallion-pearl-top,
+    .medallion-pearl-bottom {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #dfd0b8 75%, #b0956b 100%);
+      border: 1.5px solid #c7b18e;
+      margin: 0 auto;
+    }
+
+    .medallion-pearl-top { margin-bottom: 10px; }
+    .medallion-pearl-bottom { margin-top: 10px; }
+
+    .date-day-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.6rem, 12vw, 4.8rem);
+      font-weight: 600;
+      line-height: 0.95;
+      color: var(--ink-main);
+    }
+
+    .date-month-name {
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--ink-sub);
+      margin-top: 10px;
+    }
+
+    .date-year-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      letter-spacing: 0.2em;
+      color: var(--ink-faint);
+      margin-top: 6px;
+    }
+
+    .mini-medallions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 340px;
+      margin: 0 auto 20px;
+    }
+
+    .mini-pill-card {
+      padding: 16px 10px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.95) 0%, rgba(245, 237, 224, 0.92) 70%, rgba(232, 220, 200, 0.95) 100%);
+      border: 1.5px solid #d5c1a0;
+      box-shadow:
+        0 8px 18px rgba(96, 80, 62, 0.1),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.8);
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--ink-main);
+    }
+
+    .mini-pill-card.day-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: grid;
+      place-items: center;
+    }
+
+    .mini-pill-card.time-val {
+      font-size: 1.65rem;
+      font-weight: 600;
+    }
+
+    .lacy-btn {
+      appearance: none;
+      border: 1.5px solid #cbb694;
+      background: linear-gradient(180deg, #ffffff 0%, #f5ede0 100%);
+      color: var(--ink-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(96, 80, 62, 0.12);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .lacy-btn:hover {
+      transform: translateY(-1px);
+      background: #ffffff;
+    }
+
+    /* 4. Konum Kartı */
+    .section-serif-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6.5vw, 2.7rem);
+      font-weight: 500;
+      color: var(--ink-main);
+      margin-bottom: 18px;
+    }
+
+    .map-frame {
+      width: min(320px, 82vw);
+      height: 230px;
+      margin: 0 auto;
+      border-radius: 28px;
+      border: 2px solid #d5c1a0;
+      overflow: hidden;
+      box-shadow: 0 12px 26px rgba(96, 80, 62, 0.15);
+      background: #ebe3d5;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .venue-plaque {
+      width: min(296px, 78vw);
+      margin: -14px auto 12px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 25%, #ffffff 0%, #f5ede0 75%, #e8dcc8 100%);
+      border: 1.5px solid #d5c1a0;
+      box-shadow:
+        0 8px 20px rgba(96, 80, 62, 0.14),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.78);
+      position: relative;
+      z-index: 2;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--ink-main);
+    }
+
+    .venue-address-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.98rem;
+      color: var(--ink-sub);
+      margin-bottom: 16px;
+    }
+
+    /* 5. Geri Sayım Kartı */
+    .countdown-big-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4.2rem, 15vw, 6rem);
+      font-weight: 500;
+      line-height: 0.95;
+      color: var(--ink-main);
+      margin: 8px 0 4px;
+    }
+
+    .countdown-unit-main {
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 22px;
+    }
+
+    .countdown-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .sub-time-block {
+      min-width: 62px;
+    }
+
+    .sub-time-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--ink-main);
+    }
+
+    .sub-time-lbl {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-top: 2px;
+    }
+
+    .sub-colon {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--gold-rim);
+      margin-top: -12px;
+    }
+
+    .poetic-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 3.2vw, 1.38rem);
+      line-height: 1.55;
+      color: var(--ink-sub);
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    /* 6. Galeri Kartı ("En güzel anlarımız") */
+    .title-plaque {
+      display: inline-block;
+      padding: 12px 30px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 25%, #ffffff 0%, #f5ede0 75%, #e8dcc8 100%);
+      border: 1.5px solid #d5c1a0;
+      box-shadow:
+        0 8px 18px rgba(96, 80, 62, 0.1),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.8);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.55rem, 4.8vw, 2.05rem);
+      font-weight: 500;
+      color: var(--ink-main);
+      margin-bottom: 12px;
+    }
+
+    .gallery-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--ink-sub);
+      margin-bottom: 20px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 380px;
+      margin: 0 auto 20px;
+    }
+
+    .gallery-grid.single-featured {
+      grid-template-columns: 1fr;
+      max-width: 280px;
+    }
+
+    .gallery-card {
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #d8c6a9;
+      background: #efe6d8;
+      box-shadow: 0 10px 22px rgba(79, 67, 55, 0.14);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-hint {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.96rem;
+      color: var(--ink-faint);
+      margin-top: 12px;
+      line-height: 1.45;
+    }
+
+    /* 7. Katılım Bildirimi Kartı */
+    .rsvp-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem;
+      color: var(--ink-sub);
+      max-width: 360px;
+      margin: 0 auto 20px;
+      line-height: 1.5;
+    }
+
+    .rsvp-stack {
+      max-width: 360px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-caption {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-top: 4px;
+    }
+
+    .lacy-input,
+    .lacy-textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(199, 177, 142, 0.75);
+      background: rgba(255, 253, 249, 0.92);
+      color: var(--ink-main);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      text-align: center;
+      outline: none;
+    }
+
+    .lacy-input:focus,
+    .lacy-textarea:focus {
+      border-color: var(--gold-deep);
+      background: #ffffff;
+    }
+
+    .lacy-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .radio-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(199, 177, 142, 0.75);
+      background: rgba(255, 253, 249, 0.88);
+      color: var(--ink-main);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .radio-pill.selected {
+      background: #ffffff;
+      border-color: var(--gold-deep);
+      box-shadow: 0 6px 16px rgba(96, 80, 62, 0.12);
+      font-weight: 600;
+    }
+
+    .radio-circle {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-sub);
+      display: grid;
+      place-items: center;
+    }
+
+    .radio-pill.selected .radio-circle::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-deep);
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin: 4px 0;
+    }
+
+    .step-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #cbb694;
+      background: #fdfaf5;
+      color: var(--ink-main);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-count-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      min-width: 28px;
+    }
+
+    .rsvp-result-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      min-height: 22px;
+    }
+
+    /* Sağ Alt Sabit Kulaklık / Müzik Düğmesi */
+    .music-fab {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 45;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid #cbb694;
+      background: rgba(253, 250, 245, 0.96);
+      box-shadow: 0 8px 22px rgba(79, 67, 55, 0.22);
+      color: var(--ink-main);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .music-fab:hover { transform: scale(1.06); }
+
+    .music-fab.playing {
+      border-color: var(--gold-deep);
+      box-shadow: 0 0 0 4px rgba(199, 177, 142, 0.28), 0 8px 22px rgba(79, 67, 55, 0.24);
+    }
+  </style>
+</head>
+<body>
+  <!-- Çok Katmanlı Dantel & İnci Köşe Süslemeleri -->
+  <svg class="lace-corner lace-top-left" viewBox="0 0 340 340" fill="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="pearlBloom" cx="38%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="62%" stop-color="#f5ede0" />
+        <stop offset="100%" stop-color="#d8c5a7" />
+      </radialGradient>
+      <radialGradient id="pearlBead" cx="32%" cy="28%" r="70%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="68%" stop-color="#ece0cc" />
+        <stop offset="100%" stop-color="#b89d74" />
+      </radialGradient>
+    </defs>
+    <!-- Dantel Ağ İplikleri -->
+    <path d="M8 210 C75 180, 130 130, 180 42" stroke="#cbb593" stroke-width="1.3" stroke-dasharray="3 3" />
+    <path d="M18 135 C85 115, 145 75, 225 14" stroke="#cbb593" stroke-width="1.2" />
+    <path d="M55 245 C115 205, 165 150, 205 78" stroke="#d5c2a3" stroke-width="1" stroke-dasharray="2 3" />
+    <!-- Ana İnci Çiçek -->
+    <g transform="translate(94, 96)">
+      <ellipse cx="0" cy="-38" rx="19" ry="30" fill="url(#pearlBloom)" stroke="#cbb593" />
+      <ellipse cx="34" cy="-14" rx="28" ry="19" fill="url(#pearlBloom)" stroke="#cbb593" />
+      <ellipse cx="-34" cy="-14" rx="28" ry="19" fill="url(#pearlBloom)" stroke="#cbb593" />
+      <ellipse cx="24" cy="26" rx="24" ry="21" fill="url(#pearlBloom)" stroke="#cbb593" />
+      <ellipse cx="-24" cy="26" rx="24" ry="21" fill="url(#pearlBloom)" stroke="#cbb593" />
+      <ellipse cx="0" cy="-22" rx="13" ry="20" fill="#fffdf9" stroke="#d5c2a3" />
+      <ellipse cx="20" cy="-7" rx="18" ry="12" fill="#fffdf9" stroke="#d5c2a3" />
+      <ellipse cx="-20" cy="-7" rx="18" ry="12" fill="#fffdf9" stroke="#d5c2a3" />
+      <circle cx="0" cy="0" r="9" fill="url(#pearlBead)" stroke="#b59a70" />
+      <circle cx="-4" cy="-3" r="2.2" fill="#ffffff" />
+    </g>
+    <!-- İkinci Küçük Dantel Tomurcuk -->
+    <g transform="translate(178, 52) scale(0.65)">
+      <ellipse cx="0" cy="-32" rx="18" ry="26" fill="url(#pearlBloom)" stroke="#cbb593" />
+      <ellipse cx="28" cy="-10" rx="24" ry="16" fill="url(#pearlBloom)" stroke="#cbb593" />
+      <ellipse cx="-28" cy="-10" rx="24" ry="16" fill="url(#pearlBloom)" stroke="#cbb593" />
+      <ellipse cx="18" cy="22" rx="20" ry="18" fill="url(#pearlBloom)" stroke="#cbb593" />
+      <ellipse cx="-18" cy="22" rx="20" ry="18" fill="url(#pearlBloom)" stroke="#cbb593" />
+      <circle cx="0" cy="0" r="8" fill="url(#pearlBead)" />
+    </g>
+    <!-- İnci Boncuklar -->
+    <circle cx="144" cy="148" r="4.2" fill="url(#pearlBead)" />
+    <circle cx="52" cy="176" r="4.5" fill="url(#pearlBead)" />
+    <circle cx="208" cy="26" r="3.8" fill="url(#pearlBead)" />
+    <circle cx="24" cy="228" r="4" fill="url(#pearlBead)" />
+  </svg>
+
+  <svg class="lace-corner lace-bottom-right" viewBox="0 0 340 340" fill="none" aria-hidden="true">
+    <path d="M8 210 C75 180, 130 130, 180 42" stroke="#cbb593" stroke-width="1.3" stroke-dasharray="3 3" />
+    <path d="M18 135 C85 115, 145 75, 225 14" stroke="#cbb593" stroke-width="1.2" />
+    <g transform="translate(94, 96)">
+      <ellipse cx="0" cy="-38" rx="19" ry="30" fill="#faf4ea" stroke="#cbb593" />
+      <ellipse cx="34" cy="-14" rx="28" ry="19" fill="#faf4ea" stroke="#cbb593" />
+      <ellipse cx="-34" cy="-14" rx="28" ry="19" fill="#faf4ea" stroke="#cbb593" />
+      <ellipse cx="24" cy="26" rx="24" ry="21" fill="#faf4ea" stroke="#cbb593" />
+      <ellipse cx="-24" cy="26" rx="24" ry="21" fill="#faf4ea" stroke="#cbb593" />
+      <circle cx="0" cy="0" r="9" fill="#ece0cc" stroke="#b59a70" />
+    </g>
+    <circle cx="144" cy="148" r="4.2" fill="#e6d6bc" />
+    <circle cx="52" cy="176" r="4.5" fill="#e6d6bc" />
+  </svg>
+
+  <!-- Açılış Dantel Kapak Ekranı -->
+  <div id="cover-overlay" role="dialog" aria-label="Baran & Kerime Düğün Davetiyesi">
+    <div class="cover-doors" id="coverDoors">
+      <div class="cover-door left">
+        <svg viewBox="0 0 220 720" fill="none" aria-hidden="true">
+          <path d="M10 135 C85 155, 125 225, 152 325" stroke="#cbb593" stroke-width="1.35" stroke-dasharray="3 3" />
+          <path d="M14 480 C88 460, 130 515, 162 615" stroke="#cbb593" stroke-width="1.35" stroke-dasharray="3 3" />
+          <g transform="translate(68, 225)">
+            <ellipse cx="0" cy="-34" rx="19" ry="29" fill="#fdfaf5" stroke="#cbb593" />
+            <ellipse cx="30" cy="-12" rx="26" ry="17" fill="#fdfaf5" stroke="#cbb593" />
+            <ellipse cx="-30" cy="-12" rx="26" ry="17" fill="#fdfaf5" stroke="#cbb593" />
+            <ellipse cx="21" cy="24" rx="22" ry="19" fill="#fdfaf5" stroke="#cbb593" />
+            <ellipse cx="-21" cy="24" rx="22" ry="19" fill="#fdfaf5" stroke="#cbb593" />
+            <circle cx="0" cy="0" r="7.5" fill="#e8dac4" stroke="#b89d74" />
+          </g>
+          <g transform="translate(76, 555)">
+            <ellipse cx="0" cy="-34" rx="19" ry="29" fill="#fdfaf5" stroke="#cbb593" />
+            <ellipse cx="30" cy="-12" rx="26" ry="17" fill="#fdfaf5" stroke="#cbb593" />
+            <ellipse cx="-30" cy="-12" rx="26" ry="17" fill="#fdfaf5" stroke="#cbb593" />
+            <circle cx="0" cy="0" r="7.5" fill="#e8dac4" stroke="#b89d74" />
+          </g>
+          <circle cx="122" cy="182" r="3.5" fill="#e4d4ba" />
+          <circle cx="136" cy="492" r="3.5" fill="#e4d4ba" />
+        </svg>
+      </div>
+      <div class="cover-door right">
+        <svg viewBox="0 0 220 720" fill="none" aria-hidden="true">
+          <path d="M210 155 C135 175, 95 245, 68 345" stroke="#cbb593" stroke-width="1.35" stroke-dasharray="3 3" />
+          <path d="M206 500 C132 480, 90 535, 58 635" stroke="#cbb593" stroke-width="1.35" stroke-dasharray="3 3" />
+          <g transform="translate(152, 245)">
+            <ellipse cx="0" cy="-34" rx="19" ry="29" fill="#fdfaf5" stroke="#cbb593" />
+            <ellipse cx="30" cy="-12" rx="26" ry="17" fill="#fdfaf5" stroke="#cbb593" />
+            <ellipse cx="-30" cy="-12" rx="26" ry="17" fill="#fdfaf5" stroke="#cbb593" />
+            <ellipse cx="21" cy="24" rx="22" ry="19" fill="#fdfaf5" stroke="#cbb593" />
+            <ellipse cx="-21" cy="24" rx="22" ry="19" fill="#fdfaf5" stroke="#cbb593" />
+            <circle cx="0" cy="0" r="7.5" fill="#e8dac4" stroke="#b89d74" />
+          </g>
+          <g transform="translate(144, 570)">
+            <ellipse cx="0" cy="-34" rx="19" ry="29" fill="#fdfaf5" stroke="#cbb593" />
+            <ellipse cx="30" cy="-12" rx="26" ry="17" fill="#fdfaf5" stroke="#cbb593" />
+            <ellipse cx="-30" cy="-12" rx="26" ry="17" fill="#fdfaf5" stroke="#cbb593" />
+            <circle cx="0" cy="0" r="7.5" fill="#e8dac4" stroke="#b89d74" />
+          </g>
+          <circle cx="98" cy="202" r="3.5" fill="#e4d4ba" />
+          <circle cx="84" cy="512" r="3.5" fill="#e4d4ba" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="cameo-seal" id="cameoSeal" aria-hidden="true">
+      <svg width="68" height="102" viewBox="0 0 68 102" fill="none">
+        <path d="M34 86 C34 65, 35 40, 34 14" stroke="#b3986f" stroke-width="1.7" stroke-linecap="round" />
+        <ellipse cx="23" cy="68" rx="7.5" ry="4.2" transform="rotate(-32 23 68)" fill="#f2e8d8" stroke="#c3ab84" />
+        <ellipse cx="45" cy="60" rx="7.5" ry="4.2" transform="rotate(32 45 60)" fill="#f2e8d8" stroke="#c3ab84" />
+        <ellipse cx="22" cy="47" rx="7.5" ry="4.2" transform="rotate(-28 22 47)" fill="#f2e8d8" stroke="#c3ab84" />
+        <ellipse cx="46" cy="39" rx="7.5" ry="4.2" transform="rotate(28 46 39)" fill="#f2e8d8" stroke="#c3ab84" />
+        <ellipse cx="25" cy="26" rx="6.5" ry="3.8" transform="rotate(-24 25 26)" fill="#f2e8d8" stroke="#c3ab84" />
+        <circle cx="34" cy="14" r="3.8" fill="#ffffff" stroke="#b99e75" />
+      </svg>
+    </div>
+
+    <button type="button" class="open-invite-pill" id="openInviteBtn">DAVETİYEYİ AÇ</button>
+  </div>
+
+  <!-- Ana Davetiye Sayfası -->
+  <main id="main-invitation">
+    <!-- 1. İsimler Kartı -->
+    <section class="arched-panel">
+      <div class="pearl-divider"><span class="pearl-dot"></span></div>
+      <h1 class="hero-name">Baran</h1>
+      <div class="hero-amp">ve</div>
+      <div class="hero-name">Kerime</div>
+      <div class="pearl-divider"><span class="diamond-star">✧</span></div>
+    </section>
+
+    <!-- 2. Davet & Aileler Kartı -->
+    <section class="arched-panel">
+      <h2 class="inline-names">Baran <span>ve</span> Kerime</h2>
+      <div class="pearl-divider"><span class="diamond-star">✧</span></div>
+      <p class="invite-lead-text">Ailelerimizle birlikte bu özel geceye sizi davet ediyoruz.</p>
+      <div class="families-kicker">AİLELERİMİZ</div>
+      <div class="families-grid">
+        <div>
+          <div class="family-surname">Yaman</div>
+          <div class="family-label">AİLESİ</div>
+        </div>
+        <div class="family-sep"></div>
+        <div>
+          <div class="family-surname">Uslu</div>
+          <div class="family-label">AİLESİ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Tarih & Saat Madalyon Kartı -->
+    <section class="arched-panel">
+      <div class="section-kicker">TARİH</div>
+      <div class="date-medallion">
+        <div class="medallion-pearl-top"></div>
+        <div class="date-day-num">24</div>
+        <div class="date-month-name">NİSAN</div>
+        <div class="date-year-num">2 0 2 7</div>
+        <div class="medallion-pearl-bottom"></div>
+      </div>
+      <div class="mini-medallions">
+        <div class="mini-pill-card day-name">CUMARTESİ</div>
+        <div class="mini-pill-card time-val">20.00</div>
+      </div>
+      <button type="button" class="lacy-btn" id="calendarSaveBtn">📅 TAKVİME EKLE</button>
+    </section>
+
+    <!-- 4. Konum Kartı -->
+    <section class="arched-panel">
+      <h2 class="section-serif-title">Konum</h2>
+      <div class="map-frame">
+        <iframe
+          title="Aşk-ı Yakut Düğün Salonu Haritası"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=A%C5%9Fk-%C4%B1%20Yakut%20D%C3%BC%C4%9F%C3%BCn%20Salonu%20Turgutlu%20Manisa&t=&z=15&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+      </div>
+      <div class="venue-plaque">Aşk-ı Yakut Düğün Salonu</div>
+      <div class="venue-address-line">Turgutlu / Manisa</div>
+      <a
+        class="lacy-btn"
+        href="https://www.google.com/maps/search/?api=1&query=A%C5%9Fk-%C4%B1+Yakut+D%C3%BC%C4%9F%C3%BCn+Salonu+Turgutlu+Manisa"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        📍 YOL TARİFİ AL
+      </a>
+    </section>
+
+    <!-- 5. Geri Sayım Kartı -->
+    <section class="arched-panel">
+      <div class="section-kicker">BULUŞMAYA KALAN</div>
+      <div class="pearl-divider"><span class="diamond-star">✧</span></div>
+      <div class="countdown-big-num" id="cdDays">0</div>
+      <div class="countdown-unit-main">GÜN</div>
+      <div class="countdown-sub-row">
+        <div class="sub-time-block">
+          <div class="sub-time-num" id="cdHours">00</div>
+          <div class="sub-time-lbl">SAAT</div>
+        </div>
+        <div class="sub-colon">:</div>
+        <div class="sub-time-block">
+          <div class="sub-time-num" id="cdMinutes">00</div>
+          <div class="sub-time-lbl">DAKİKA</div>
+        </div>
+        <div class="sub-colon">:</div>
+        <div class="sub-time-block">
+          <div class="sub-time-num" id="cdSeconds">00</div>
+          <div class="sub-time-lbl">SANİYE</div>
+        </div>
+      </div>
+      <p class="poetic-note">İki ruh, bir deniz kadar derin bir aşkla birleşiyor.</p>
+    </section>
+
+    <!-- 6. Galeri Kartı ("En güzel anlarımız") -->
+    <section class="arched-panel">
+      <div class="title-plaque">En güzel anlarımız</div>
+      <p class="gallery-subtitle">Birlikte biriktirdiğimiz en özel duraklar</p>
+
+      <div class="gallery-grid single-featured" id="galleryGrid">
+        <div class="gallery-card">
+          <img src="https://i.ibb.co/j9thLfXS/MG-8207.jpg" alt="Baran ve Kerime" />
+        </div>
+      </div>
+
+      <input type="file" id="guestPhotoInput" accept="image/*" multiple hidden />
+      <button type="button" class="lacy-btn" id="addGuestPhotoBtn">FOTOĞRAF EKLE</button>
+      <p class="gallery-hint">Misafirlerinizin yüklediği fotoğraflar burada görünecek.</p>
+      <div class="pearl-divider"><span class="diamond-star">✧</span></div>
+    </section>
+
+    <!-- 7. Katılım Bildirimi Kartı -->
+    <section class="arched-panel">
+      <div class="title-plaque">Katılımınız</div>
+      <p class="rsvp-lead">Lütfen davetimize katılım durumunuzu bizimle paylaşın.</p>
+
+      <form class="rsvp-stack" id="rsvpForm">
+        <div class="field-caption">AD SOYAD</div>
+        <input type="text" id="rsvpName" class="lacy-input" placeholder="İsminizi yazın..." required />
+
+        <button type="button" class="radio-pill selected" id="optYes" data-choice="Katılacağım">
+          <span class="radio-circle"></span>
+          <span>Katılacağım</span>
+        </button>
+
+        <button type="button" class="radio-pill" id="optNo" data-choice="Katılamayacağım">
+          <span class="radio-circle"></span>
+          <span>Katılamayacağım</span>
+        </button>
+
+        <div class="field-caption">KİŞİ SAYISI</div>
+        <div class="stepper-row">
+          <button type="button" class="step-circle-btn" id="minusGuestBtn" aria-label="Kişi sayısını azalt">−</button>
+          <span class="step-count-val" id="guestCountDisplay">1</span>
+          <button type="button" class="step-circle-btn" id="plusGuestBtn" aria-label="Kişi sayısını artır">+</button>
+        </div>
+
+        <div class="field-caption">NOTUNUZ (İSTEĞE BAĞLI)</div>
+        <textarea id="rsvpNote" class="lacy-textarea" placeholder="Eklemek istediğiniz bir not..."></textarea>
+
+        <div>
+          <button type="submit" class="lacy-btn">GÖNDER →</button>
+        </div>
+        <div class="rsvp-result-text" id="rsvpResult"></div>
+      </form>
+    </section>
+
+    <!-- 8. Kapanış Kartı -->
+    <section class="arched-panel">
+      <h2 class="inline-names">Baran <span>ve</span> Kerime</h2>
+      <div class="pearl-divider"><span class="diamond-star">✧</span></div>
+      <p class="poetic-note">Sevdiklerimizle dolu bu günde sizi görmek bizi çok mutlu edecek.</p>
+      <div class="pearl-divider"><span class="pearl-dot"></span></div>
+      <div class="date-year-num">24 NİSAN 2027</div>
+    </section>
+  </main>
+
+  <!-- Sağ Alt Müzik Butonu (./muzik.mp3) -->
+  <button type="button" class="music-fab" id="musicFabBtn" aria-label="Müziği Oynat veya Duraklat" title="Müzik">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+      <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+    </svg>
+  </button>
+  <audio id="bgAudio" src="./muzik.mp3" loop preload="auto"></audio>
+
+  <script>
+    const bgAudio = document.getElementById('bgAudio');
+    const musicFabBtn = document.getElementById('musicFabBtn');
+    const openInviteBtn = document.getElementById('openInviteBtn');
+    const coverDoors = document.getElementById('coverDoors');
+    const cameoSeal = document.getElementById('cameoSeal');
+    const coverOverlay = document.getElementById('cover-overlay');
+
+    function syncAudioIcon() {
+      if (!bgAudio.paused) {
+        musicFabBtn.classList.add('playing');
+      } else {
+        musicFabBtn.classList.remove('playing');
+      }
+    }
+
+    async function startWeddingAudio() {
+      try {
+        await bgAudio.play();
+        syncAudioIcon();
+      } catch (e) {
+        syncAudioIcon();
+      }
+    }
+
+    musicFabBtn.addEventListener('click', async () => {
+      if (bgAudio.paused) {
+        await startWeddingAudio();
+      } else {
+        bgAudio.pause();
+        syncAudioIcon();
+      }
+    });
+
+    openInviteBtn.addEventListener('click', async () => {
+      openInviteBtn.style.opacity = '0';
+      openInviteBtn.style.pointerEvents = 'none';
+      cameoSeal.classList.add('fade');
+      coverDoors.classList.add('open');
+      await startWeddingAudio();
+      setTimeout(() => {
+        coverOverlay.classList.add('opened');
+      }, 950);
+    });
+
+    /* Geri Sayım: 24 Nisan 2027 20:00 */
+    const eventTimestamp = new Date('2027-04-24T20:00:00').getTime();
+    function updateTimer() {
+      const diff = Math.max(0, eventTimestamp - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(days);
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(secs).padStart(2, '0');
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    /* Takvime Ekle (.ics) */
+    document.getElementById('calendarSaveBtn').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        'DTSTART:20270424T200000',
+        'DTEND:20270424T235900',
+        'SUMMARY:Baran & Kerime Düğün Daveti',
+        'LOCATION:Aşk-ı Yakut Düğün Salonu, Turgutlu / Manisa',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'Baran-Kerime-Dugun.ics';
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    /* Galeriye Misafir Fotoğrafı Ekleme */
+    const addGuestPhotoBtn = document.getElementById('addGuestPhotoBtn');
+    const guestPhotoInput = document.getElementById('guestPhotoInput');
+    const galleryGrid = document.getElementById('galleryGrid');
+
+    addGuestPhotoBtn.addEventListener('click', () => {
+      guestPhotoInput.click();
+    });
+
+    guestPhotoInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      galleryGrid.classList.remove('single-featured');
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const card = document.createElement('div');
+          card.className = 'gallery-card';
+          const img = document.createElement('img');
+          img.src = ev.target.result;
+          img.alt = 'Misafir Anısı';
+          card.appendChild(img);
+          galleryGrid.appendChild(card);
+        };
+        reader.readAsDataURL(file);
+      });
+      guestPhotoInput.value = '';
+    });
+
+    /* Katılım Formu */
+    let attendanceChoice = 'Katılacağım';
+    let guestCount = 1;
+
+    const optYes = document.getElementById('optYes');
+    const optNo = document.getElementById('optNo');
+    const guestCountDisplay = document.getElementById('guestCountDisplay');
+
+    optYes.addEventListener('click', () => {
+      attendanceChoice = 'Katılacağım';
+      optYes.classList.add('selected');
+      optNo.classList.remove('selected');
+    });
+
+    optNo.addEventListener('click', () => {
+      attendanceChoice = 'Katılamayacağım';
+      optNo.classList.add('selected');
+      optYes.classList.remove('selected');
+    });
+
+    document.getElementById('minusGuestBtn').addEventListener('click', () => {
+      if (guestCount > 1) {
+        guestCount -= 1;
+        guestCountDisplay.textContent = String(guestCount);
+      }
+    });
+
+    document.getElementById('plusGuestBtn').addEventListener('click', () => {
+      if (guestCount < 10) {
+        guestCount += 1;
+        guestCountDisplay.textContent = String(guestCount);
+      }
+    });
+
+    document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rsvpName').value.trim();
+      if (!name) return;
+      document.getElementById('rsvpResult').textContent =
+        `${name} (${guestCount} Kişi • ${attendanceChoice}) için katılım bildiriminiz alındı.`;
+      e.target.reset();
+      guestCount = 1;
+      guestCountDisplay.textContent = '1';
+      attendanceChoice = 'Katılacağım';
+      optYes.classList.add('selected');
+      optNo.classList.remove('selected');
+    });
+  </script>
+</body>
+</html>
